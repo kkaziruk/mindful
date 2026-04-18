@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Guardian — Setup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:     #0C2340;
+      --navy2:    #162E4D;
+      --navy3:    #1E3D5E;
+      --gold:     #C99700;
+      --gold-lt:  #E8B800;
+      --gold-bg:  #FBF7E8;
+      --white:    #FFFFFF;
+      --stone:    #F5F3EF;
+      --stone2:   #EAE7E0;
+      --stone3:   #D4D0C8;
+      --ink:      #1A1612;
+      --muted:    #5C5650;
+      --hint:     #9A9590;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--stone);
+    }
+
+    body {
+      font-family: 'Lato', -apple-system, sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Top bar ──────────────────────────────────────────────── */
+    .topbar {
+      background: var(--navy);
+      padding: 0 48px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-shield {
+      width: 24px; height: 28px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 100% 18%, 100% 58%, 50% 100%, 0% 58%, 0% 18%);
+    }
+
+    .topbar-name {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: .01em;
+    }
+
+    .topbar-name em {
+      color: var(--gold-lt);
+      font-style: normal;
+    }
+
+    .topbar-nd {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      color: rgba(255,255,255,.3);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+    }
+
+    /* ── Main layout ─────────────────────────────────────────── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--white);
+      border-radius: 6px;
+      box-shadow:
+        0 0 0 1px rgba(12,35,64,.08),
+        0 8px 32px rgba(12,35,64,.1);
+      overflow: hidden;
+    }
+
+    /* Progress bar at top of card */
+    .progress-bar {
+      height: 3px;
+      background: var(--stone2);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      transition: width .4s ease;
+    }
+
+    .card-body {
+      padding: 36px 40px 32px;
+    }
+
+    /* Step indicator dots */
+    .steps {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 28px;
+    }
+    .step-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--stone3);
+      transition: background .3s;
+    }
+    .step-dot.active { background: var(--navy); }
+    .step-dot.done { background: var(--gold); }
+
+    h1 {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    h1 em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    /* ── Form elements ───────────────────────────────────────── */
+    .form-group { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    label .opt {
+      font-size: 8.5px;
+      font-weight: 400;
+      color: var(--hint);
+      text-transform: none;
+      letter-spacing: .02em;
+      margin-left: 4px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--stone);
+      border: 1px solid var(--stone3);
+      border-radius: 4px;
+      color: var(--ink);
+      font-family: 'Lato', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color .15s, background .15s;
+      -webkit-appearance: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--navy);
+      background: var(--white);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--hint);
+    }
+
+    select { cursor: pointer; }
+
+    select option {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    /* ── API key note ─────────────────────────────────────────── */
+    .api-note {
+      background: var(--gold-bg);
+      border: 1px solid rgba(201,151,0,.3);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+      padding: 11px 13px;
+      font-size: 12px;
+      color: #6B5000;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    .api-note a { color: #8B6800; font-weight: 700; text-decoration: none; }
+    .api-note a:hover { text-decoration: underline; }
+
+    /* ── Divider ──────────────────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--stone2);
+      margin: 22px 0;
+    }
+
+    /* ── Buttons ──────────────────────────────────────────────── */
+    .btn-primary {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      font-family: 'Lato', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: background .15s, transform .12s;
+    }
+
+    .btn-primary:hover { background: var(--navy2); transform: translateY(-1px); }
+
+    .btn-gold {
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 4px;
+      font-family: 'Lato', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: background .15s, transform .12s;
+    }
+
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+    .btn-skip {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--hint);
+      cursor: pointer;
+      transition: color .14s;
+      background: none;
+      border: none;
+      width: 100%;
+      padding: 4px;
+      font-family: 'Lato', sans-serif;
+    }
+    .btn-skip:hover { color: var(--muted); }
+
+    .error-text {
+      font-size: 11px;
+      color: #B91C1C;
+      margin-top: 5px;
+      display: none;
+    }
+
+    /* ── Success screen ───────────────────────────────────────── */
+    #success-screen { display: none; }
+
+    .success-icon {
+      width: 52px; height: 52px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .success-check {
+      width: 22px; height: 22px;
+      border-right: 3px solid var(--gold);
+      border-bottom: 3px solid var(--gold);
+      transform: rotate(45deg) translate(-2px, -3px);
+    }
+
+    .platforms {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .platform-chip {
+      background: var(--stone);
+      border: 1px solid var(--stone3);
+      border-radius: 16px;
+      padding: 5px 13px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Steps */
+    .step { display: none; }
+    .step.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-shield"></div>
+      <span class="topbar-name">Prompt <em>Guardian</em></span>
+    </div>
+    <span class="topbar-nd">University of Notre Dame</span>
+  </nav>
+
+  <main>
+    <div class="card">
+      <div class="progress-bar"><div class="progress-fill" id="progress" style="width:50%"></div></div>
+
+      <div class="card-body">
+
+        <!-- Step 1: Profile -->
+        <div class="step active" id="step-1">
+          <div class="steps">
+            <div class="step-dot active"></div>
+            <div class="step-dot"></div>
+          </div>
+
+          <h1>Use AI with<br><em>intention.</em></h1>
+          <p class="subtitle">Tell us about your major so Prompt Guardian can tailor feedback to your field and career path.</p>
+
+          <div class="form-group">
+            <label>College / Division <span class="opt">required</span></label>
+            <select id="college-select">
+              <option value="" disabled selected>Select your college…</option>
+              <option value="Engineering">College of Engineering</option>
+              <option value="Science">College of Science</option>
+              <option value="Arts and Letters">College of Arts and Letters</option>
+              <option value="Architecture">School of Architecture</option>
+              <option value="Business">Mendoza College of Business</option>
+              <option value="Music">DeBartolo Performing Arts</option>
+              <option value="Law">Notre Dame Law School</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Major / Field of Study <span class="opt">required</span></label>
+            <input type="text" id="major-input" placeholder="e.g. Computer Science, Architecture, Biology…">
+          </div>
+
+          <div class="form-group">
+            <label>Career Goal <span class="opt">optional</span></label>
+            <input type="text" id="career-goal" placeholder="e.g. Software engineer, physician, architect…">
+          </div>
+
+          <div class="form-group">
+            <label>Interests / Focus Areas <span class="opt">optional</span></label>
+            <textarea id="interests" placeholder="e.g. machine learning, structural design, organic chemistry…"></textarea>
+          </div>
+
+          <div class="error-text" id="step1-error">Please select a college and enter your major.</div>
+          <button class="btn-primary" id="btn-next-1">Continue →</button>
+        </div>
+
+        <!-- Step 2: API Key -->
+        <div class="step" id="step-2">
+          <div class="steps">
+            <div class="step-dot done"></div>
+            <div class="step-dot active"></div>
+          </div>
+
+          <h1>Almost<br><em>ready.</em></h1>
+          <p class="subtitle">Prompt Guardian uses the Anthropic API for real-time prompt analysis. Your key is stored only in your browser — never on any server.</p>
+
+          <div class="api-note">
+            Get a free API key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>. New accounts include credits. Keys start with <code style="font-family:monospace;font-size:11px">sk-ant-</code>.
+          </div>
+
+          <div class="form-group">
+            <label>Anthropic API Key</label>
+            <input type="password" id="api-key-input" placeholder="sk-ant-…">
+          </div>
+
+          <div class="error-text" id="step2-error">Please enter a valid key starting with sk-ant-</div>
+
+          <button class="btn-gold" id="btn-finish">Activate Guardian →</button>
+          <button class="btn-skip" id="btn-skip-key">Skip for now — I'll add it from the toolbar</button>
+        </div>
+
+        <!-- Success -->
+        <div id="success-screen">
+          <div class="success-icon"><div class="success-check"></div></div>
+          <h1 style="text-align:center">You're <em>protected.</em></h1>
+          <p class="subtitle" style="text-align:center;margin-top:8px">Guardian is now active on AI platforms. Every prompt will be analyzed before it's sent.</p>
+          <div class="platforms">
+            <span class="platform-chip">✓ ChatGPT</span>
+            <span class="platform-chip">✓ Claude.ai</span>
+          </div>
+          <button class="btn-primary" id="btn-done">Start using AI →</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>
